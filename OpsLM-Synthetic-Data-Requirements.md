@@ -1,4 +1,6 @@
-Draft v0.3, October 12, 2026. Spec and review: Nicole. Generator: Gerry (task 3.1).
+Draft v0.4, November 3, 2026. Spec and review: Nicole. Generator: Gerry (task 3.1).
+
+Changes since v0.3 (Oct 12): the November 3 labeling decisions that affect synthetic cases (section 3), the split rule's wording, and the coverage grid's new due date (Nov 6).
 
 ## 1. Purpose
 
@@ -61,6 +63,14 @@ Roles decided October 12, 2026. The split keeps subscription, partial-ARR, looka
 - **Training label mix:** about 25% per label. The dev set keeps a realistic mix.
 - **Schema:** synthetic cases use the same schema as real cases (currently v0.2.0), with source = synthetic.
 
+Decided November 3, 2026 ([[Decisions for the Project Owner]], X-17 to X-26), and binding on synthetic cases too:
+
+- **Restatements and preliminary results:** the original and the restated (or preliminary and final) values are separate facts; the pair is conflicting, with reason `restatement` or `preliminary_vs_final`; resolution picks the latest or final value.
+- **Currencies:** v1 is USD only. A pair in different currencies is insufficient evidence (`currency_mismatch`), with no conversion.
+- **Periods:** compare exact dates when available, otherwise normalized labels and fiscal year; if still unclear, insufficient evidence. Facts record full start and end dates (or the as-of date for ARR) whenever the source text states them.
+- **Definitions for ARR and adjusted EBITDA** are attached to each fact with an evidence span, per company and period: matching definitions are the same concept, different ones are related but different (`definition_mismatch`), none is insufficient evidence (`missing_definition`).
+- **Unrelated pairs** (revenue vs headcount) are not generated.
+
 ## 4. Requirements
 
 - **Scope.** The [[v1 metric set|OpsLM v1 Metric Set]] on the wiki: revenue, gross margin, adjusted EBITDA and net income (core), plus ARR (optional, subscription businesses only).
@@ -80,7 +90,7 @@ Roles decided October 12, 2026. The split keeps subscription, partial-ARR, looka
   - "ARR" calculated as quarterly revenue × 4
   - Preliminary results that differ from final results for the same quarter
 - **No shortcuts.** Vary templates, randomize fact order, and balance phrasing across labels. A model trained on surface features alone must score near chance.
-- **Splits.** Split by fictional company and scenario (scenario_id), never by individual pair. Hold some templates and fictional companies out of training entirely.
+- **Splits.** Split by fictional company and scenario (each scenario is one document family), never by individual pair; a company appears in one split only. Hold some templates and fictional companies out of training entirely.
 - **LLM use (open).** Labels and values always come from code. Whether an LLM may rephrase template text is not yet decided; see section 5.
 - **Reproducible.** Each case records generator version, seed, config and source = synthetic.
 - **Quality gate.** Nicole reviews 50 random cases from each release; 2 or more wrong labels blocks it. This is a smoke test, since 50 cases can't confirm an error rate as low as 2%. Review about 150 cases before the synthetic test slice is published.
@@ -88,8 +98,8 @@ Roles decided October 12, 2026. The split keeps subscription, partial-ARR, looka
 
 ## 5. Open decisions
 
-- [ ] **Coverage grid:** which metric × reason code × label cells are required, optional or impossible. Needed before Gerry starts task 3.1 on October 15.
-- [ ] **LLM rephrasing.** Options and trade-offs:
+- [ ] **Coverage grid:** which metric × reason code × label cells are required, optional or impossible. Due Nov 6 (tracker task 3.6, D-29); Gerry drafts, Nicole marks up.
+- [ ] **LLM rephrasing** (D-30). Options and trade-offs:
 
 | Option | For | Against |
 |---|---|---|
