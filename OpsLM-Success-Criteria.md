@@ -1,4 +1,4 @@
-Decided November 3, 2026, before any results exist. Owner: Nicole. Decision IDs X-28 to X-32 in [[Decisions for the Project Owner]].
+Decided November 3, 2026, before any results exist. Owner: Nicole. Decision X-33 in [[Decisions for the Project Owner]].
 
 The release is a success even if the answer is "the small model is not competitive yet," as long as results are judged against these targets.
 

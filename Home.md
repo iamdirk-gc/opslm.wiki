@@ -7,4 +7,4 @@ Welcome to the opslm wiki!
 - [[OpsLM Synthetic Data Requirements]]: what synthetic data is for and the rules the generator must follow (task 3.1, draft v0.4)
 - [[Status]]: where the project stands against the tracker and the November 30 release
 - [[Decisions for the Project Owner]]: the open questions that need the owner's call
-- [[Success Criteria]]: the headline metric and the targets results are judged against, decided before any results (X-28 to X-32)
+- [[OpsLM Success Criteria]]: the headline metric and the targets results are judged against, decided before any results (X-33)
